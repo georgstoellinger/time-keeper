@@ -2,8 +2,9 @@
 import { ref } from 'vue'
 import WeekView from './components/WeekView.vue'
 import CategoryManager from './components/CategoryManager.vue'
+import ReportView from './components/ReportView.vue'
 
-const tab = ref<'times' | 'categories'>('times')
+const tab = ref<'times' | 'categories' | 'reports'>('times')
 </script>
 
 <template>
@@ -20,12 +21,19 @@ const tab = ref<'times' | 'categories'>('times')
         >
           Categories
         </button>
+        <button
+          :class="{ active: tab === 'reports' }"
+          @click="tab = 'reports'"
+        >
+          Reports
+        </button>
       </nav>
     </header>
 
     <main class="app-main">
       <WeekView v-if="tab === 'times'" />
-      <CategoryManager v-else />
+      <CategoryManager v-else-if="tab === 'categories'" />
+      <ReportView v-else />
     </main>
   </div>
 </template>
