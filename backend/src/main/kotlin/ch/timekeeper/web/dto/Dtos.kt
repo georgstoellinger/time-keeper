@@ -71,3 +71,55 @@ data class CategoryReport(
     val totalHours: BigDecimal,
     val rows: List<CategoryReportRow>,
 )
+
+data class DailyCategoryReportRow(
+    val categoryId: Long,
+    val name: String,
+    val color: String?,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val comments: String?,
+)
+
+data class DailyCategoryReportDay(
+    val date: LocalDate,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val dayNotes: String?,
+    val categories: List<DailyCategoryReportRow>,
+)
+
+data class DailyCategoryReport(
+    val from: LocalDate,
+    val to: LocalDate,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val days: List<DailyCategoryReportDay>,
+)
+
+data class TimeLogEntry(
+    val categoryId: Long,
+    val name: String,
+    val color: String?,
+    val startTime: LocalTime,
+    val endTime: LocalTime,
+    val durationMinutes: Long,
+    val durationHours: BigDecimal,
+    val notes: String?,
+)
+
+data class TimeLogDay(
+    val date: LocalDate,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val dayNotes: String?,
+    val entries: List<TimeLogEntry>,
+)
+
+data class TimeLogReport(
+    val from: LocalDate,
+    val to: LocalDate,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val days: List<TimeLogDay>,
+)

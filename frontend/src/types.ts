@@ -61,3 +61,55 @@ export interface CategoryReport {
   totalHours: number
   rows: CategoryReportRow[]
 }
+
+export interface DailyCategoryReportRow {
+  categoryId: number
+  name: string
+  color: string | null
+  totalMinutes: number
+  totalHours: number
+  comments: string | null
+}
+
+export interface DailyCategoryReportDay {
+  date: string
+  totalMinutes: number
+  totalHours: number
+  dayNotes: string | null
+  categories: DailyCategoryReportRow[]
+}
+
+export interface DailyCategoryReport {
+  from: string
+  to: string
+  totalMinutes: number
+  totalHours: number
+  days: DailyCategoryReportDay[]
+}
+
+export interface TimeLogEntry {
+  categoryId: number
+  name: string
+  color: string | null
+  startTime: string
+  endTime: string
+  durationMinutes: number
+  durationHours: number
+  notes: string | null
+}
+
+export interface TimeLogDay {
+  date: string
+  totalMinutes: number
+  totalHours: number
+  dayNotes: string | null
+  entries: TimeLogEntry[]
+}
+
+export interface TimeLogReport {
+  from: string
+  to: string
+  totalMinutes: number
+  totalHours: number
+  days: TimeLogDay[]
+}

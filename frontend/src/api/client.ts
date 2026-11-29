@@ -3,8 +3,10 @@ import type {
   Category,
   CategoryPayload,
   CategoryReport,
+  DailyCategoryReport,
   Day,
   EntryPayload,
+  TimeLogReport,
   Week,
 } from '../types'
 
@@ -43,5 +45,17 @@ export const api = {
   getCategoryReport: (from: string, to: string) =>
     http
       .get<CategoryReport>('/reports/by-category', { params: { from, to } })
+      .then((r) => r.data),
+
+  getDailyCategories: (from: string, to: string) =>
+    http
+      .get<DailyCategoryReport>('/reports/daily-categories', {
+        params: { from, to },
+      })
+      .then((r) => r.data),
+
+  getTimeLog: (from: string, to: string) =>
+    http
+      .get<TimeLogReport>('/reports/time-log', { params: { from, to } })
       .then((r) => r.data),
 }
