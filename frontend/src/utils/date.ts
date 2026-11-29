@@ -47,6 +47,11 @@ export function trimTime(time: string): string {
   return time.length >= 5 ? time.slice(0, 5) : time
 }
 
+export function formatSwissDate(iso: string): string {
+  const [year, month, day] = iso.split('-')
+  return `${day}.${month}.${year}`
+}
+
 export function normalizeTime(raw: string): string {
   const value = raw.trim()
   if (!value) return ''

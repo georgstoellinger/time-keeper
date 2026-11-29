@@ -122,6 +122,8 @@ Vite runs on <http://localhost:5173> and proxies `/api` to `http://localhost:808
 | PUT    | `/api/categories/{id}`                      | Rename / recolor a category          |
 | DELETE | `/api/categories/{id}`                      | Delete a category                    |
 | GET    | `/api/reports/by-category?from=&to=`        | Time per category over a date range  |
+| GET    | `/api/reports/daily-categories?from=&to=`   | Per day: time & comments per category |
+| GET    | `/api/reports/time-log?from=&to=`           | Per day: each entry (from/to)        |
 
 Example entry payload:
 
