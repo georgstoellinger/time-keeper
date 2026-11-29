@@ -54,3 +54,20 @@ data class WeekDto(
     val totalHours: BigDecimal,
     val days: List<DayDto>,
 )
+
+data class CategoryReportRow(
+    val categoryId: Long,
+    val name: String,
+    val color: String?,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val percentage: BigDecimal,
+)
+
+data class CategoryReport(
+    val from: LocalDate,
+    val to: LocalDate,
+    val totalMinutes: Long,
+    val totalHours: BigDecimal,
+    val rows: List<CategoryReportRow>,
+)

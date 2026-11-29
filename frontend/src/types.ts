@@ -44,3 +44,20 @@ export interface EntryPayload {
   categoryId: number
   notes?: string | null
 }
+
+export interface CategoryReportRow {
+  categoryId: number
+  name: string
+  color: string | null
+  totalMinutes: number
+  totalHours: number
+  percentage: number
+}
+
+export interface CategoryReport {
+  from: string
+  to: string
+  totalMinutes: number
+  totalHours: number
+  rows: CategoryReportRow[]
+}

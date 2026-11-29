@@ -2,6 +2,7 @@ import axios from 'axios'
 import type {
   Category,
   CategoryPayload,
+  CategoryReport,
   Day,
   EntryPayload,
   Week,
@@ -38,4 +39,9 @@ export const api = {
 
   deleteEntry: (date: string, entryId: number) =>
     http.delete<Day>(`/days/${date}/entries/${entryId}`).then((r) => r.data),
+
+  getCategoryReport: (from: string, to: string) =>
+    http
+      .get<CategoryReport>('/reports/by-category', { params: { from, to } })
+      .then((r) => r.data),
 }
